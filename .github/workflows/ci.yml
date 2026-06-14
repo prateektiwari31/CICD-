@@ -27,6 +27,8 @@ jobs:
       - name: Run tests
         run: ./mvnw test
 
+      - name: Grant execute permission
+        run: chmod +x mvnw
       # Step 4: Build the JAR (skip tests since we ran them above)
       - name: Build JAR
         run: ./mvnw package -DskipTests
