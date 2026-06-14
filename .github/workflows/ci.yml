@@ -24,14 +24,16 @@ jobs:
           cache: maven          # caches ~/.m2 to speed up future runs
 
       # Step 3: Run all tests
+
       - name: Run tests
-        run: ./mvnw test
+        run: mvn test
+
+      - name: Build JAR
+        run: mvn package -DskipTests
 
       - name: Grant execute permission
         run: chmod +x mvnw
       # Step 4: Build the JAR (skip tests since we ran them above)
-      - name: Build JAR
-        run: ./mvnw package -DskipTests
 
       # Step 5: Upload test reports so you can view them in Actions UI
       - name: Upload test report
